@@ -160,4 +160,14 @@ func BenchmarkSum(b *testing.B) {
 			_ = Sum(inputs...)
 		}
 	})
+
+	b.Run("True Ints", func(b *testing.B) {
+		input := []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+		for b.Loop() {
+			var result int
+			for _, i := range input {
+				result += i
+			}
+		}
+	})
 }
