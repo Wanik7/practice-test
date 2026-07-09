@@ -116,7 +116,7 @@ func TestSum(t *testing.T) {
 		{
 			name:   "Invalid input nil",
 			input:  []any{nil},
-			output: "this type is not supported: [nil]",
+			output: "this type is not supported: [<nil>]",
 		},
 	}
 
@@ -134,4 +134,30 @@ func TestSum(t *testing.T) {
 			}
 		})
 	}
+}
+
+func BenchmarkSum(b *testing.B) {
+	b.Run("Ints", func(b *testing.B) {
+		inputs := []any{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+		b.ResetTimer()
+		for b.Loop() {
+			_ = Sum(inputs...)
+		}
+	})
+
+	b.Run("Floats", func(b *testing.B) {
+		inputs := []any{2.5, 6.5, 8.8, 10.1, 12.3, 14.5, 16.7}
+		b.ResetTimer()
+		for b.Loop() {
+			_ = Sum(inputs...)
+		}
+	})
+
+	b.Run("Strings", func(b *testing.B) {
+		inputs := []any{"a", "b", "c", "d", "e", "f", "g", "h"}
+		b.ResetTimer()
+		for b.Loop() {
+			_ = Sum(inputs...)
+		}
+	})
 }
